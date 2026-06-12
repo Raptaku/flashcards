@@ -1,0 +1,180 @@
+Supabase
+Raptaku's Org
+Free
+Raptaku's Project
+main
+Production
+Feedback
+
+    Project Overview
+    Table Editor
+    SQL Editor
+    Database
+    Authentication
+    Storage
+    Edge Functions
+    Realtime
+    Advisors
+    Observability
+    Logs
+    Integrations
+    Project Settings
+
+Authentication
+
+    Manage
+    Users
+    OAuth Apps
+    Notifications
+    Emails
+    Configuration
+    Policies
+    Sign In / Providers
+    Passkeys
+    Beta
+    OAuth Server
+    Beta
+    Sessions
+    Rate Limits
+    Multi-Factor
+    URL Configuration
+    Attack Protection
+    Auth Hooks
+    Beta
+    Audit Logs
+    Performance
+
+Sign In / Providers
+
+Configure authentication providers and login methods for your users
+
+    Supabase Auth
+    Third-Party Auth
+
+User Signups
+Allow new users to sign up
+If this is disabled, new users will not be able to sign up to your application
+Allow manual linking
+Enable manual linking APIs for your project
+Allow anonymous sign-ins
+Enable anonymous sign-ins for your project
+Confirm email
+Users will need to confirm their email address before signing in for the first time
+Auth Providers
+Authenticate your users through a suite of providers and login methods
+Email auth icon
+Email
+Enabled
+Phone auth icon
+Phone
+Disabled
+SAML 2.0 auth icon
+SAML 2.0
+Disabled
+Web3 Wallet auth icon
+Web3 Wallet
+Disabled
+Apple auth icon
+Apple
+Disabled
+Azure auth icon
+Azure
+Disabled
+Bitbucket auth icon
+Bitbucket
+Disabled
+Discord auth icon
+Discord
+Disabled
+Facebook auth icon
+Facebook
+Disabled
+Figma auth icon
+Figma
+Disabled
+GitHub auth icon
+GitHub
+Disabled
+GitLab auth icon
+GitLab
+Disabled
+Google auth icon
+Google
+Disabled
+Kakao auth icon
+Kakao
+Disabled
+KeyCloak auth icon
+KeyCloak
+Disabled
+LinkedIn (OIDC) auth icon
+LinkedIn (OIDC)
+Disabled
+Notion auth icon
+Notion
+Disabled
+Twitch auth icon
+Twitch
+Disabled
+X / Twitter (OAuth 2.0) auth icon
+X / Twitter (OAuth 2.0)
+Disabled
+Twitter (Deprecated) auth icon
+Twitter (Deprecated)
+Disabled
+Slack (OIDC) auth icon
+Slack (OIDC)
+Disabled
+Slack (Deprecated) auth icon
+Slack (Deprecated)
+Disabled
+Spotify auth icon
+Spotify
+Disabled
+WorkOS auth icon
+WorkOS
+Disabled
+Zoom auth icon
+Zoom
+Disabled
+Custom Providers
+New
+Configure OAuth/OIDC providers for this project using your own issuer or endpoints.
+Docs
+Provider Type
+Status
+			Enabled	
+
+No custom providers found
+
+Sign In / Providers | Authentication | Raptaku's Project | Raptaku's Org | Supabase
+Email auth icon
+Email
+Enable email provider
+
+Allow email-based sign up and log in for your application.
+Secure email change
+
+Users will be required to confirm any email change on both the old email address and new email address. If disabled, only the new email is required to confirm.
+Secure password change
+
+Users will need to be recently logged in to change their password without requiring reauthentication. (A user is considered recently logged in if the session was created within the last 24 hours.) If disabled, a user can change their password at any time.
+Require current password when updating
+
+Requires that the user supplies their current password when changing their password. Learn more.
+Prevent use of leaked passwords
+
+Rejects the use of known or easy to guess passwords on sign up or password change. Powered by the HaveIBeenPwned.org Pwned Passwords API. Learn more Only available on Pro plan and above.
+Minimum password length
+
+Passwords shorter than this value will be rejected as weak. Minimum 6 characters, though 8 or more is recommended.
+Password requirements
+Passwords that do not have at least one of each will be rejected as weak.
+Email OTP expiration
+
+Duration before an email OTP / link expires.
+Email OTP length
+
+Number of digits in the email OTP.
+Docs
+

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Flashcards - Revision</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-top">
+        <h1 class="app-title">Flashcards</h1>
+        <div class="header-actions">
+          <div class="user-menu" id="user-menu" hidden>
+            <span class="user-email" id="user-email"></span>
+            <button class="signout-btn" id="signout-btn">Deconnexion</button>
+          </div>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Basculer le mode sombre" title="Mode sombre"></button>
+        </div>
+      </div>
+      <p class="app-stats" id="stats">0 carte</p>
+      <div class="progress-bar" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <form class="add-form" id="add-form" autocomplete="off">
+          <div class="form-rows">
+            <div class="form-row">
+              <input type="text" id="question-input" placeholder="Question..." required>
+              <input type="text" id="answer-input" placeholder="Reponse..." required>
+              <button type="submit" class="btn btn-primary add-btn" title="Ajouter la carte">+</button>
+            </div>
+            <div class="form-row form-row-deck">
+              <input type="text" id="deck-input" list="deck-list" placeholder="Deck (optionnel)">
+              <datalist id="deck-list"></datalist>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="section">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <div class="filters" id="filters">
+              <button class="filter-btn active" data-filter="all">Toutes <span class="shortcut-key">1</span></button>
+              <button class="filter-btn" data-filter="known">Connues <span class="shortcut-key">2</span></button>
+              <button class="filter-btn" data-filter="unknown">A reviser <span class="shortcut-key">3</span></button>
+            </div>
+            <select class="deck-select" id="deck-select" aria-label="Filtrer par deck">
+              <option value="">Tous les decks</option>
+            </select>
+            <button class="deck-manage-btn" id="deck-manage-btn" type="button" title="Gerer les decks">Gerer</button>
+            <button class="btn btn-primary study-start-btn" id="study-start" title="Lancer la revision (R)">
+              Reviser <span class="shortcut-key">R</span>
+            </button>
+          </div>
+          <div class="toolbar-row toolbar-row-secondary">
+            <div class="search-wrapper">
+              <input type="search" id="search-input" placeholder="Rechercher dans les cartes..." autocomplete="off">
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary toolbar-btn" id="export-btn" title="Exporter les cartes">Exporter</button>
+              <button class="btn btn-secondary toolbar-btn" id="import-btn" title="Importer des cartes">Importer</button>
+              <input type="file" id="import-file" accept=".json" hidden>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card-grid" id="card-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Modifier la carte</h2>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">&times;</button>
+      </div>
+      <form class="modal-form" id="edit-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="edit-question">Question</label>
+          <input type="text" id="edit-question" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-answer">Reponse</label>
+          <input type="text" id="edit-answer" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-edit">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deck-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Gerer les decks</h2>
+        <button class="modal-close" id="deck-modal-close" type="button" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="deck-manage-body">
+        <div class="deck-manage-list" id="deck-manage-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-overlay" id="study-mode">
+    <div class="study-container">
+      <div class="study-header">
+        <span class="study-progress" id="study-progress">0 / 0</span>
+        <button class="study-exit-btn" id="study-exit" type="button" aria-label="Quitter la revision">
+          &times; <span class="shortcut-key">Echap</span>
+        </button>
+      </div>
+      <div class="study-card" id="study-card">
+        <div class="study-card-inner" id="study-card-inner">
+          <div class="study-card-face study-card-front">
+            <span class="study-face-label">Question</span>
+            <p class="study-text" id="study-question"></p>
+          </div>
+          <div class="study-card-face study-card-back">
+            <span class="study-face-label">Reponse</span>
+            <p class="study-text" id="study-answer"></p>
+          </div>
+        </div>
+      </div>
+      <p class="study-hint" id="study-hint">
+        Cliquez sur la carte ou <kbd>Espace</kbd> / <kbd>Entree</kbd> pour retourner
+      </p>
+      <div class="study-actions" id="study-actions" hidden>
+        <button class="btn btn-success" id="study-known">
+          Connue <span class="shortcut-key">K</span>
+        </button>
+        <button class="btn btn-secondary" id="study-unknown">
+          Pas connue <span class="shortcut-key">U</span>
+        </button>
+      </div>
+      <div class="study-done" id="study-done" hidden>
+        <div class="study-done-icon">✓</div>
+        <p class="study-done-text" id="study-done-text">Revision terminee !</p>
+        <button class="btn btn-primary" id="study-back">Retour aux cartes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-container">
+      <div class="auth-box">
+        <h1 class="auth-logo">Flashcards</h1>
+        <h2 class="auth-title" id="auth-title">Connexion</h2>
+        <form class="auth-form" id="auth-form">
+          <div class="auth-field">
+            <input type="email" id="auth-email" placeholder="Email" required autocomplete="email">
+          </div>
+          <div class="auth-field">
+            <input type="password" id="auth-password" placeholder="Mot de passe" required>
+          </div>
+          <p class="auth-error" id="auth-error" hidden></p>
+          <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Se connecter</button>
+        </form>
+        <p class="auth-switch">
+          <span id="auth-switch-text">Pas encore de compte ?</span>
+          <button class="auth-toggle-btn" id="auth-toggle">Creer un compte</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
