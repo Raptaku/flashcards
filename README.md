@@ -2,7 +2,7 @@
 
 Une application web de **fiches de révision** (flashcards) pour apprendre et réviser du contenu question/réponse. Simple, rapide, et utilisable sur téléphone comme sur ordinateur.
 
-➡️ **[Lien vers l'application démo](https://TON_PROJET.vercel.app)** (à configurer)
+➡️ **[Accéder à l'application](https://flashcards-lovat-eight.vercel.app)**
 
 ---
 
